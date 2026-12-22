@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
           { key: "Strict-Transport-Security", value: "max-age=31536000" },
         ],
       },
+      {
+        // Hero video fayllari versiya nomi bilan (reel-v1-…) — o'zgarmaydi, bir yil keshlanadi
+        source: "/video/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ];
   },
 };

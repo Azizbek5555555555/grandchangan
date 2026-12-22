@@ -1,19 +1,16 @@
-import { useLocale, useTranslations } from "next-intl";
-import HeroShow from "./hero/HeroShow";
+import { useTranslations } from "next-intl";
+import HeroReel from "./hero/HeroReel";
 import GoldSeal from "./hero/GoldSeal";
 import { HeroCopy, HeroFacts, type HeroFact } from "./hero/HeroCopy";
-import { HERO_SLIDES } from "./hero/slides";
 
 export type { HeroFact };
 
 /**
- * 1-bo'lim: HERO — restoranning tashqi rasmlaridan kinematik slayd-shou (Aziz: "tashqaridan olingan 3–4 rasm
- * almashib tursin, chiroyli animatsiya bilan"). To'liq ekran, shaffof header ostidan boshlanadi; qorong'i/yorug'
- * temada bir xil (rasm ustida doim tungi qatlamlar).
+ * 1-bo'lim: HERO — restoranning promo videosi (9:16, Reels) oltin ramkali "osma o'ram"da, fonda — shu videoning
+ * xira nusxasi. To'liq ekran, shaffof header ostidan boshlanadi; qorong'i/yorug' temada bir xil (doim tungi qatlamlar).
  *
- * Bu fayl — server qismi: matnlar (sarlavha, tugmalar, raqamlar) server'da render bo'ladi, slayd-shou va
- * boshqaruv — `hero/HeroShow` (client). Tuzilish: `hero/` papkasi (slides — kadrlash, HeroCopy — matn,
- * GoldSeal — muhr).
+ * Bu fayl — server qismi: matnlar (sarlavha, tugmalar, raqamlar) server'da render bo'ladi, video va boshqaruv —
+ * `hero/HeroReel` (client). Tuzilish: `hero/` papkasi (reel — video fayllari, HeroCopy — matn, GoldSeal — muhr).
  */
 
 type Props = {
@@ -35,25 +32,15 @@ type Props = {
 
 export default function Hero({ tag, lines, accentLine, sub, cnHeadline, bookLabel, menuLabel, facts, hours, sticker, waveClass = "text-paper" }: Props) {
   const t = useTranslations("Home2");
-  const tp = useTranslations("Photos");
-  const locale = useLocale();
-
-  const names = HERO_SLIDES.map((s) => t(`heroSlide${s.key}`));
-  const exterior = tp("exterior");
 
   return (
-    <HeroShow
-      names={names}
-      alts={names.map((nm) => `${exterior} · ${nm}`)}
-      showCn={locale !== "zh"}
+    <HeroReel
       labels={{
-        region: t("heroShowLabel"),
-        role: t("heroShowRole"),
-        slide: t("heroSlideRole"),
-        prev: t("heroPrev"),
-        next: t("heroNext"),
-        pause: t("heroPause"),
+        video: t("heroVideo"),
         play: t("heroPlay"),
+        pause: t("heroPause"),
+        soundOn: t("heroSoundOn"),
+        soundOff: t("heroSoundOff"),
         scroll: t("heroScroll"),
       }}
       copy={<HeroCopy tag={tag} lines={lines} accentLine={accentLine} sub={sub} cnHeadline={cnHeadline} bookLabel={bookLabel} menuLabel={menuLabel} />}
