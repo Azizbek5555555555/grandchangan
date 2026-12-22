@@ -2,12 +2,13 @@ import { useTranslations } from "next-intl";
 import HeroReel from "./hero/HeroReel";
 import GoldSeal from "./hero/GoldSeal";
 import { HeroCopy, HeroFacts, type HeroFact } from "./hero/HeroCopy";
+import { isSnowSeason } from "./hero/season";
 
 export type { HeroFact };
 
 /**
  * 1-bo'lim: HERO — restoranning promo videosi (9:16, Reels) oltin ramkali "osma o'ram"da, fonda — shu videoning
- * xira nusxasi. To'liq ekran, shaffof header ostidan boshlanadi; qorong'i/yorug' temada bir xil (doim tungi qatlamlar).
+ * xira nusxasi; qish oylarida — yog'ayotgan qor. To'liq ekran, shaffof header ostidan boshlanadi; qorong'i/yorug' temada bir xil (doim tungi qatlamlar).
  *
  * Bu fayl — server qismi: matnlar (sarlavha, tugmalar, raqamlar) server'da render bo'ladi, video va boshqaruv —
  * `hero/HeroReel` (client). Tuzilish: `hero/` papkasi (reel — video fayllari, HeroCopy — matn, GoldSeal — muhr).
@@ -47,6 +48,7 @@ export default function Hero({ tag, lines, accentLine, sub, cnHeadline, bookLabe
       facts={<HeroFacts facts={facts} hours={hours} />}
       seal={sticker ? <GoldSeal ring={sticker.ring} center={sticker.center} /> : null}
       waveClass={waveClass}
+      snow={isSnowSeason()}
     />
   );
 }

@@ -5,6 +5,7 @@ import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import Wave from "@/components/site/kit/Wave";
 import { cn } from "@/lib/utils";
 import { HERO_REEL as R } from "./reel";
+import Snowfall from "./Snowfall";
 
 export type HeroReelLabels = {
   /** Video tavsifi (figure aria-label) */
@@ -22,6 +23,8 @@ type Props = {
   facts: ReactNode;
   seal: ReactNode;
   waveClass: string;
+  /** Qish mavsumi: yog'ayotgan qor va o'ram tayoqchasida qor */
+  snow?: boolean;
 };
 
 const BTN =
@@ -45,7 +48,7 @@ const ROD = "absolute -inset-x-3 z-[2] h-2.5 rounded-full bg-gradient-to-b from-
  * ekrandan chiqsa to'xtaydi. prefers-reduced-motion yoki Save-Data — avto-ijro yo'q (poster + "Ijro" tugmasi).
  * Boshqaruv: to'xtatish/davom ettirish va ovoz (birinchi marta ovoz yoqilganda video boshidan boshlanadi).
  */
-export default function HeroReel({ labels, copy, facts, seal, waveClass }: Props) {
+export default function HeroReel({ labels, copy, facts, seal, waveClass, snow = false }: Props) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const ambRef = useRef<HTMLVideoElement | null>(null);
   const frameRef = useRef<HTMLElement | null>(null);
@@ -217,6 +220,9 @@ export default function HeroReel({ labels, copy, facts, seal, waveClass }: Props
         <span className="lattice-bg absolute inset-0 text-brand-gold/[0.06]" />
       </div>
 
+      {/* Qish: yog'ayotgan qor (uzoq qatlam — kontent ortida, yaqin qatlam — oldida) */}
+      {snow && <Snowfall />}
+
       {/* ================= Chap chet (keng ekranda): vertikal xitoycha yozuv, muhr va scroll ko'rsatkichi ================= */}
       <div aria-hidden="true" className="pointer-events-none absolute bottom-28 left-6 top-[27%] z-10 hidden flex-col items-center justify-between min-[1400px]:flex 2xl:left-12">
         <div className="flex flex-col items-center gap-4">
@@ -265,6 +271,21 @@ export default function HeroReel({ labels, copy, facts, seal, waveClass }: Props
           </p>
 
           <span aria-hidden="true" className={cn(ROD, "-top-2.5")} />
+          {/* Qish: tepa tayoqchaga qo'ngan qor */}
+          {snow && (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 400 14"
+              preserveAspectRatio="none"
+              className="absolute -inset-x-1.5 -top-[1.2rem] z-[3] h-3.5 w-[calc(100%+0.75rem)] transition-opacity delay-1000 duration-1000 starting:opacity-0 motion-reduce:transition-none"
+            >
+              <path
+                className="fill-brand-cream"
+                d="M0 14 C6 12.2 13 10.6 24 10 C40 9.2 52 7.6 70 7 C92 6.3 104 4.8 128 4.5 C150 4.2 161 5.4 182 4.8 C206 4 220 2.8 246 3.2 C270 3.6 281 5.2 304 5.4 C326 5.6 341 6.9 360 8.5 C376 9.8 389 11.4 400 14 Z"
+              />
+              <path className="fill-brand-cream-dim" d="M0 14 C30 12.4 70 12 120 12.2 C180 12.4 240 11.6 300 12 C350 12.3 380 12.8 400 14 Z" />
+            </svg>
+          )}
 
           {/* Ramka: tepadan pastga "ochiladi" (pastki tayoqcha bilan birga) */}
           <div className="@container relative aspect-[9/16] overflow-hidden border border-brand-gold/70 bg-night-2 shadow-2xl shadow-night/80 transition-[clip-path] duration-[1500ms] ease-out-expo [clip-path:inset(0)] starting:[clip-path:inset(0_0_100%_0)] motion-reduce:transition-none">
